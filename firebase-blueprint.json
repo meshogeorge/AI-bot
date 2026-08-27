@@ -1,0 +1,52 @@
+{
+  "entities": {
+    "User": {
+      "description": "User accounts including clients and admin",
+      "fields": {
+        "username": { "type": "string", "description": "Unique username or email for login" },
+        "password": { "type": "string", "description": "User password manageable by admin" },
+        "displayName": { "type": "string", "description": "Display name" },
+        "role": { "type": "string", "description": "Role: 'admin' or 'client'" },
+        "createdAt": { "type": "number", "description": "Creation timestamp in ms" },
+        "lastLoginAt": { "type": "number", "description": "Last login timestamp in ms" }
+      }
+    },
+    "Conversation": {
+      "description": "Chat thread/session for each client",
+      "fields": {
+        "userId": { "type": "string", "description": "Owner user identifier" },
+        "userName": { "type": "string", "description": "Owner display name or username" },
+        "title": { "type": "string", "description": "Conversation topic/title" },
+        "lastMessage": { "type": "string", "description": "Latest message snippet" },
+        "lastUpdated": { "type": "number", "description": "Timestamp in ms" },
+        "createdAt": { "type": "number", "description": "Timestamp in ms" }
+      }
+    },
+    "Message": {
+      "description": "Individual messages exchanged in a conversation",
+      "fields": {
+        "conversationId": { "type": "string", "description": "ID of parent conversation" },
+        "userId": { "type": "string", "description": "Author user ID" },
+        "userName": { "type": "string", "description": "Author display name" },
+        "role": { "type": "string", "description": "user or model" },
+        "text": { "type": "string", "description": "Message text" },
+        "image": { "type": "string", "description": "Optional image data/url" },
+        "timestamp": { "type": "number", "description": "Timestamp in ms" }
+      }
+    }
+  },
+  "rules": {
+    "users": {
+      "read": "true",
+      "write": "true"
+    },
+    "conversations": {
+      "read": "true",
+      "write": "true"
+    },
+    "messages": {
+      "read": "true",
+      "write": "true"
+    }
+  }
+}
